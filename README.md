@@ -92,49 +92,6 @@ Here are the technologies used in this project.
 
 > `npm test`
 
-### Create a Tenant
-
-```bash
-curl -X POST http://localhost:3000/tenants \
-  -H 'content-type: application/json' \
-  -d '{
-    "name": "Acme SaaS"
-  }'
-```
-
-### Create a Lead
-
-Replace `TENANT_ID` with the tenant ID returned by the previous request.
-
-```bash
-curl -X POST http://localhost:3000/leads \
-  -H 'content-type: application/json' \
-  -d '{
-    "tenantId": "TENANT_ID",
-    "name": "John Doe",
-    "email": "john@example.com"
-  }'
-```
-
-### Send a Lead Event
-
-Replace `LEAD_ID` with the lead ID returned by the previous request.
-
-```bash
-curl -X POST http://localhost:3000/events \
-  -H 'content-type: application/json' \
-  -d '{
-    "tenantId": "TENANT_ID",
-    "leadId": "LEAD_ID",
-    "eventType": "DEMO_REQUESTED"
-  }'
-```
-
-### Check the Lead Score
-
-```bash
-curl 'http://localhost:3000/leads/LEAD_ID?tenantId=TENANT_ID'
-```
 
 ## Links
 
