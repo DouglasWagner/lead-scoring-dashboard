@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Video Script — Multi-Tenant Lead Scoring Dashboard</title>
+    <style>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #dfeae8;
+        color: #183137;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 auto;
+        padding: 13mm 15mm 11mm;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 94% 2%, rgba(45, 212, 191, .14), transparent 28%),
+          #f8fbfa;
+      }
+      header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10mm;
+        align-items: start;
+        padding-bottom: 6mm;
+        border-bottom: 1px solid #cfe0dd;
+      }
+      .eyebrow {
+        margin: 0 0 2mm;
+        color: #0f766e;
+        font-size: 9pt;
+        font-weight: 800;
+        letter-spacing: .11em;
+        text-transform: uppercase;
+      }
+      h1 {
+        max-width: 132mm;
+        margin: 0;
+        color: #102b30;
+        font-size: 22pt;
+        line-height: 1.08;
+        letter-spacing: -.04em;
+      }
+      .subtitle {
+        margin: 2.4mm 0 0;
+        color: #5f7478;
+        font-size: 9.5pt;
+      }
+      .duration {
+        min-width: 31mm;
+        padding: 3.5mm;
+        border: 1px solid #a7d6cf;
+        border-radius: 4mm;
+        background: #e5f7f3;
+        color: #0f5f59;
+        text-align: center;
+      }
+      .duration strong { display: block; font-size: 15pt; }
+      .duration span { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; }
+      .intro-note {
+        margin: 4mm 0;
+        padding: 3mm 4mm;
+        border-left: 3px solid #14b8a6;
+        background: #edf8f6;
+        color: #466267;
+        font-size: 8.5pt;
+        line-height: 1.35;
+      }
+      .timeline { display: grid; gap: 2.5mm; }
+      .scene {
+        display: grid;
+        grid-template-columns: 29mm 1fr;
+        min-height: 27mm;
+        border: 1px solid #d8e5e3;
+        border-radius: 3.2mm;
+        background: #fff;
+        overflow: hidden;
+        break-inside: avoid;
+      }
+      .cue {
+        padding: 3.3mm;
+        background: #123b3e;
+        color: #fff;
+      }
+      .time {
+        display: block;
+        margin-bottom: 2.1mm;
+        color: #5eead4;
+        font-size: 9pt;
+        font-weight: 800;
+      }
+      .show {
+        display: block;
+        font-size: 7.4pt;
+        line-height: 1.35;
+      }
+      .speech {
+        padding: 3.1mm 4mm;
+        font-size: 9.2pt;
+        line-height: 1.39;
+      }
+      .speech p { margin: 0; }
+      .speech strong { color: #0f766e; }
+      footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4mm;
+        margin-top: 4mm;
+      }
+      .tip-box {
+        padding: 3.2mm 4mm;
+        border-radius: 3mm;
+        background: #eaf3f2;
+        color: #405b60;
+        font-size: 7.8pt;
+        line-height: 1.4;
+      }
+      .tip-box b { color: #173b40; }
+      .pronunciation span {
+        display: inline-block;
+        margin: 1mm 1mm 0 0;
+        padding: .8mm 1.8mm;
+        border-radius: 2mm;
+        background: #fff;
+        color: #0f625c;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <div>
+          <p class="eyebrow">Portfolio Video Script</p>
+          <h1>Multi-Tenant Lead Scoring Dashboard</h1>
+          <p class="subtitle">Simple, natural English · Recruiter-focused walkthrough</p>
+        </div>
+        <div class="duration">
+          <strong>~1:45</strong>
+          <span>Estimated time</span>
+        </div>
+      </header>
+
+      <div class="intro-note">
+        Speak slowly and smile at the start. Pause briefly when changing screens. The goal is to sound confident and conversational—not memorized.
+      </div>
+
+      <section class="timeline">
+        <article class="scene">
+          <div class="cue">
+            <span class="time">0:00–0:15</span>
+            <span class="show">SHOW<br />Dashboard and project name</span>
+          </div>
+          <div class="speech">
+            <p>Hi, I’m Douglas Wagner. This is my <strong>Multi-Tenant Lead Scoring Dashboard</strong>, a full-stack project I built to show how I design reliable backends and clean user experiences.</p>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="cue">
+            <span class="time">0:15–0:32</span>
+            <span class="show">SHOW<br />Prisma schema and tenant fields</span>
+          </div>
+          <div class="speech">
+            <p>In this app, each company has its own workspace. Every lead and event belongs to one tenant, and every important database query uses the tenant ID. This prevents one company from seeing another company’s data.</p>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="cue">
+            <span class="time">0:32–0:55</span>
+            <span class="show">SHOW<br />Create event form, then API code</span>
+          </div>
+          <div class="speech">
+            <p>When a lead does something important, like opening an email or asking for a demo, the frontend sends an event to the Express API. Zod checks the data, the API saves the event in Postgres, and then sends a job to BullMQ through Redis.</p>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="cue">
+            <span class="time">0:55–1:15</span>
+            <span class="show">SHOW<br />Worker code and terminal logs</span>
+          </div>
+          <div class="speech">
+            <p>The API responds quickly, while a separate worker updates the score in the background. The worker uses a database transaction and a processed flag. So, even if a job is retried, the same event cannot add points twice.</p>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="cue">
+            <span class="time">1:15–1:32</span>
+            <span class="show">SHOW<br />Score changing from cold to warm</span>
+          </div>
+          <div class="speech">
+            <p>Here, a demo request adds fifty points and changes the lead from cold to warm. React Query refreshes the dashboard and shows the new score and the processed event.</p>
+          </div>
+        </article>
+
+        <article class="scene">
+          <div class="cue">
+            <span class="time">1:32–1:55</span>
+            <span class="show">SHOW<br />Tests, health response, then dashboard</span>
+          </div>
+          <div class="speech">
+            <p>I also added structured logs, request IDs, health checks, central error handling, and API tests with Jest and Supertest. This project shows how I connect a simple React interface to a backend designed for retries, data safety, and future growth. I’m Douglas Wagner, and thank you for watching.</p>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        <div class="tip-box">
+          <b>Delivery tip:</b> Stress the words “tenant ID,” “database transaction,” and “cannot add points twice.” These are the strongest backend decisions in the project.
+        </div>
+        <div class="tip-box pronunciation">
+          <b>Easy pronunciation:</b><br />
+          <span>tenant: TEN-ant</span>
+          <span>queue: cue</span>
+          <span>BullMQ: bull-em-cue</span>
+          <span>retries: ree-tries</span>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

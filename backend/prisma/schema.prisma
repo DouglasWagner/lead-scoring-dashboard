@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum LeadStatus {
+  COLD
+  WARM
+  HOT
+}
+
+enum EventType {
+  PRICING_PAGE_VIEWED
+  FORM_SUBMITTED
+  EMAIL_OPENED
+  DEMO_REQUESTED
+  CHECKOUT_STARTED
+}
+
+model Tenant {
+  id        String      @id @default(uuid())
+  name      String
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  leads     Lead[]
+  events    LeadEvent[]
+}
+
+model Lead {
+  id        String      @id @default(uuid())
+  tenantId  String
+  name      String
+  email     String
+  score     Int         @default(0)
+  status    LeadStatus  @default(COLD)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  tenant    Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  events    LeadEvent[]
+
+  @@unique([tenantId, email])
+  @@unique([id, tenantId])
+  @@index([tenantId])
+  @@index([tenantId, score])
+}
+
+model LeadEvent {
+  id          String     @id @default(uuid())
+  tenantId    String
+  leadId      String
+  eventType   EventType
+  scoreDelta  Int
+  processedAt DateTime?
+  createdAt   DateTime   @default(now())
+  tenant      Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  lead        Lead       @relation(fields: [leadId, tenantId], references: [id, tenantId], onDelete: Cascade)
+
+  @@unique([id, tenantId])
+  @@index([tenantId])
+  @@index([leadId])
+  @@index([tenantId, leadId, createdAt])
+}
